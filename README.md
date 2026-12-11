@@ -2,7 +2,7 @@
 
 ## Upstream URL
 
-https://github.com/apple-oss-distributions/OpenSSL098/tree/OpenSSL098-80
+https://github.com/apple-oss-distributions/OpenSSL098/tree/OpenSSL098-85
 
 ## Updating Source
 

@@ -658,3 +658,31 @@ install(FILES "tools/c_hash" DESTINATION libexec/darling/System/Library/OpenSSL/
 install(FILES "tools/c_info" DESTINATION libexec/darling/System/Library/OpenSSL/misc)
 install(FILES "tools/c_issuer" DESTINATION libexec/darling/System/Library/OpenSSL/misc)
 install(FILES "tools/c_name" DESTINATION libexec/darling/System/Library/OpenSSL/misc)
+
+# The ppc slice (opt-in, see cmake/darling_ppc.cmake): plain C without inline assembly.
+if(DARLING_PPC)
+	# OPENSSL_NO_INLINE_ASM and include_directories are inherited from directory properties.
+	set(_openssl_ppc_defs -D__DARWIN_UNIX03 -DB_ENDIAN)
+
+	darling_ppc_library(crypto098
+		SOURCES ${crypto_sources}
+		DEFINITIONS ${_openssl_ppc_defs}
+		OUTPUT_NAME libcrypto.0.9.8.dylib
+		INSTALL_NAME /usr/lib/libcrypto.0.9.8.dylib
+		COMPATIBILITY_VERSION ${DYLIB_COMPAT_VERSION}
+		CURRENT_VERSION ${DYLIB_CURRENT_VERSION}
+		LIBRARIES system
+		STATIC_LIBGCC)
+	darling_ppc_merge(crypto098 crypto098)
+
+	darling_ppc_library(ssl098
+		SOURCES ${ssl_sources}
+		DEFINITIONS ${_openssl_ppc_defs}
+		OUTPUT_NAME libssl.0.9.8.dylib
+		INSTALL_NAME /usr/lib/libssl.0.9.8.dylib
+		COMPATIBILITY_VERSION ${DYLIB_COMPAT_VERSION}
+		CURRENT_VERSION ${DYLIB_CURRENT_VERSION}
+		LIBRARIES system crypto098
+		STATIC_LIBGCC)
+	darling_ppc_merge(ssl098 ssl098)
+endif()
